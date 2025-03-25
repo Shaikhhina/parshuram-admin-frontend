@@ -1,559 +1,127 @@
-// // "use client";
-// // import { useState } from "react";
-
-// // type Order = {
-// //   id: number;
-// //   customer: string;
-// //   status: string;
-// // };
-
-// // const initialOrders: Order[] = [
-// //   { id: 1, customer: "John Doe", status: "Shipped" },
-// //   { id: 2, customer: "Jane Smith", status: "Pending" },
-// //   { id: 3, customer: "Alice Johnson", status: "Delivered" },
-// // ];
-
-// // export default function UpdateOrderStatus() {
-// //   const [orders, setOrders] = useState<Order[]>(initialOrders);
-// //   const [selectedOrderId, setSelectedOrderId] = useState<number>(orders[0].id);
-// //   const [status, setStatus] = useState<string>(orders[0].status);
-
-// //   const handleUpdate = () => {
-// //     setOrders((prevOrders) =>
-// //       prevOrders.map((order) =>
-// //         order.id === selectedOrderId ? { ...order, status } : order
-// //       )
-// //     );
-// //     alert(`Order ${selectedOrderId} status updated to ${status}`);
-// //   };
-
-// //   return (
-// //     <div className="p-6 max-w-4xl mx-auto bg-white shadow-lg rounded-lg flex flex-col md:flex-row gap-8">
-// //       {/* Left Side: Update Order Status */}
-// //       <div className="md:w-1/2">
-// //         <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
-// //           Update Order Status
-// //         </h2>
-
-// //         {/* Order Selection */}
-// //         <div className="mb-4">
-// //           <label className="block text-sm font-semibold mb-2 text-gray-700">
-// //             Select Order:
-// //           </label>
-// //           <select
-// //             className="border p-2 w-full rounded focus:ring-2 focus:ring-blue-400"
-// //             value={selectedOrderId}
-// //             onChange={(e) => {
-// //               const orderId = Number(e.target.value);
-// //               setSelectedOrderId(orderId);
-// //               setStatus(orders.find((o) => o.id === orderId)?.status || "");
-// //             }}
-// //           >
-// //             {orders.map((order) => (
-// //               <option key={order.id} value={order.id}>
-// //                 Order {order.id} - {order.customer}
-// //               </option>
-// //             ))}
-// //           </select>
-// //         </div>
-
-// //         {/* Status Update */}
-// //         <div className="mb-6">
-// //           <label className="block text-sm font-semibold mb-2 text-gray-700">
-// //             Update Status:
-// //           </label>
-// //           <select
-// //             className="border p-2 w-full rounded focus:ring-2 focus:ring-blue-400"
-// //             value={status}
-// //             onChange={(e) => setStatus(e.target.value)}
-// //           >
-// //             <option value="Pending">Pending</option>
-// //             <option value="Shipped">Shipped</option>
-// //             <option value="Delivered">Delivered</option>
-// //             <option value="Cancelled">Cancelled</option>
-// //           </select>
-// //         </div>
-
-// //         {/* Update Button */}
-// //         <button
-// //           onClick={handleUpdate}
-// //           className="w-full bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-700 transition duration-200"
-// //         >
-// //           Update Status
-// //         </button>
-// //       </div>
-
-// //       {/* Right Side: Order Status Overview */}
-// //       <div className="md:w-1/2">
-// //         <h3 className="text-lg font-bold text-gray-800 mb-3 text-center">
-// //           Order Status Overview
-// //         </h3>
-// //         <table className="w-full border-collapse border border-gray-300">
-// //           <thead>
-// //             <tr className="bg-gray-100">
-// //               <th className="border p-2">Order ID</th>
-// //               <th className="border p-2">Customer</th>
-// //               <th className="border p-2">Status</th>
-// //             </tr>
-// //           </thead>
-// //           <tbody>
-// //             {orders.map((order) => (
-// //               <tr key={order.id} className="text-center">
-// //                 <td className="border p-2">{order.id}</td>
-// //                 <td className="border p-2">{order.customer}</td>
-// //                 <td
-// //                   className={`border p-2 font-semibold ${
-// //                     order.status === "Pending"
-// //                       ? "text-yellow-500"
-// //                       : order.status === "Shipped"
-// //                       ? "text-blue-500"
-// //                       : order.status === "Delivered"
-// //                       ? "text-green-500"
-// //                       : "text-red-500"
-// //                   }`}
-// //                 >
-// //                   {order.status}
-// //                 </td>
-// //               </tr>
-// //             ))}
-// //           </tbody>
-// //         </table>
-// //       </div>
-// //     </div>
-// //   );
-// // }
-
-
-// // "use client";
-// // import { useState, useEffect } from "react";
-// // import axios from "axios";
-
-// // export default function UpdateOrderStatus() {
-// //     const [orders, setOrders] = useState([]);
-// //     const [selectedOrderId, setSelectedOrderId] = useState("");
-// //     const [status, setStatus] = useState("");
-
-// //     useEffect(() => {
-// //         const fetchOrders = async () => {
-// //             try {
-// //                 const res = await axios.get("http://localhost:5000/api/admin-manage/");
-// //                 setOrders(res.data.data);
-
-// //                 // Set default selected order and status
-// //                 if (res.data.data.length > 0) {
-// //                     setSelectedOrderId(res.data.data[0]._id);
-// //                     setStatus(res.data.data[0].status);
-// //                 }
-// //             } catch (error) {
-// //                 console.error("Error fetching orders:", error);
-// //             }
-// //         };
-
-// //         fetchOrders();
-// //     }, []);
-
-// //     const handleUpdate = async () => {
-// //         try {
-// //             await axios.put(`http://localhost:5000/api/admin-manage/${selectedOrderId}`, { status });
-
-// //             setOrders((prevOrders) =>
-// //                 prevOrders.map((order) =>
-// //                     order._id === selectedOrderId ? { ...order, status } : order
-// //                 )
-// //             );
-
-// //             alert(`Order ${selectedOrderId} status updated to ${status}`);
-// //         } catch (error) {
-// //             console.error("Error updating order status:", error);
-// //             alert("Failed to update order status. Please try again.");
-// //         }
-// //     };
-
-// //     return (
-// //         <div className="p-6 max-w-4xl mx-auto bg-white shadow-lg rounded-lg flex flex-col md:flex-row gap-8">
-// //             {/* Left Side: Update Order Status */}
-// //             <div className="md:w-1/2">
-// //                 <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
-// //                     Update Order Status
-// //                 </h2>
-
-// //                 {/* Order Selection */}
-// //                 <div className="mb-4">
-// //                     <label className="block text-sm font-semibold mb-2 text-gray-700">
-// //                         Select Order:
-// //                     </label>
-// //                     <select
-// //                         className="border p-2 w-full rounded focus:ring-2 focus:ring-blue-400"
-// //                         value={selectedOrderId}
-// //                         onChange={(e) => {
-// //                             const orderId = e.target.value;
-// //                             setSelectedOrderId(orderId);
-// //                             setStatus(orders.find((o) => o._id === orderId)?.status || "");
-// //                         }}
-// //                     >
-// //                         {orders.map((order) => (
-// //                             <option key={order._id} value={order._id}>
-// //                                 Order {order._id} - {order.userId.name}
-// //                             </option>
-// //                         ))}
-// //                     </select>
-// //                 </div>
-
-// //                 {/* Status Update */}
-// //                 <div className="mb-6">
-// //                     <label className="block text-sm font-semibold mb-2 text-gray-700">
-// //                         Update Status:
-// //                     </label>
-// //                     <select
-// //                         className="border p-2 w-full rounded focus:ring-2 focus:ring-blue-400"
-// //                         value={status}
-// //                         onChange={(e) => setStatus(e.target.value)}
-// //                     >
-// //                         <option value="Pending">Pending</option>
-// //                         <option value="Shipped">Shipped</option>
-// //                         <option value="Delivered">Delivered</option>
-// //                         <option value="Cancelled">Cancelled</option>
-// //                     </select>
-// //                 </div>
-
-// //                 {/* Update Button */}
-// //                 <button
-// //                     onClick={handleUpdate}
-// //                     className="w-full bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-700 transition duration-200"
-// //                 >
-// //                     Update Status
-// //                 </button>
-// //             </div>
-
-// //             {/* Right Side: Order Status Overview */}
-// //             <div className="md:w-1/2">
-// //                 <h3 className="text-lg font-bold text-gray-800 mb-3 text-center">
-// //                     Order Status Overview
-// //                 </h3>
-// //                 <table className="w-full border-collapse border border-gray-300">
-// //                     <thead>
-// //                         <tr className="bg-gray-100">
-// //                             <th className="border p-2">Order ID</th>
-// //                             <th className="border p-2">Customer</th>
-// //                             <th className="border p-2">Status</th>
-// //                         </tr>
-// //                     </thead>
-// //                     <tbody>
-// //                         {orders.map((order, index) => (
-// //                             <tr key={order._id} className="text-center">
-// //                                 <td className="border p-2">{index + 1}</td>
-// //                                 <td className="border p-2">{order.userId.name}</td>
-// //                                 <td
-// //                                     className={`border p-2 font-semibold ${
-// //                                         order.status === "Pending"
-// //                                             ? "text-yellow-500"
-// //                                             : order.status === "Shipped"
-// //                                             ? "text-blue-500"
-// //                                             : order.status === "Delivered"
-// //                                             ? "text-green-500"
-// //                                             : "text-red-500"
-// //                                     }`}
-// //                                 >
-// //                                     {order.status}
-// //                                 </td>
-// //                             </tr>
-// //                         ))}
-// //                     </tbody>
-// //                 </table>
-// //             </div>
-// //         </div>
-// //     );
-// // }
-
-
-// "use client";
-// import { useState, useEffect } from "react";
-// import axios from "axios";
-
-// export default function UpdateOrderStatus() {
-//     const [orders, setOrders] = useState([]);
-//     const [selectedOrderId, setSelectedOrderId] = useState("");
-//     const [status, setStatus] = useState("");
-
-//     useEffect(() => {
-//         const fetchOrders = async () => {
-//             try {
-//                 const res = await axios.get("http://localhost:5000/api/admin-manage/");
-
-//                 // Filter orders where status is "Confirmed"
-//                 // const confirmedOrders = res.data.data.filter(order => order.status === "Confirmed");
-
-//                 // setOrders(confirmedOrders);
-//                 setOrders(res.data.data)
-
-//                 setSelectedOrderId(res.data.data[0]._id);
-//                 setStatus(res.data.data[0].status);
-
-//                 // Set default selected order and status if any confirmed orders exist
-//                 // if (confirmedOrders.length > 0) {
-//                     // setSelectedOrderId(confirmedOrders[0]._id);
-//                     // setStatus(confirmedOrders[0].status);
-//                 // }
-
-//             } catch (error) {
-//                 console.error("Error fetching orders:", error);
-//             }
-//         };
-
-//         fetchOrders();
-//     }, []);
-
-//     const handleUpdate = async () => {
-//         try {
-//             await axios.put(`http://localhost:5000/api/admin-manage/${selectedOrderId}`, { status });
-
-//             setOrders((prevOrders) =>
-//                 prevOrders.map((order) =>
-//                     order._id === selectedOrderId ? { ...order, status } : order
-//                 )
-//             );
-
-//             alert(`Order ${selectedOrderId} status updated to ${status}`);
-//         } catch (error) {
-//             console.error("Error updating order status:", error);
-//             alert("Failed to update order status. Please try again.");
-//         }
-//     };
-
-//     return (
-//         <div className="p-6 max-w-4xl mx-auto bg-white shadow-lg rounded-lg flex flex-col md:flex-row gap-8">
-//             {/* Left Side: Update Order Status */}
-//             <div className="md:w-1/2">
-//                 <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
-//                     Update Order Status
-//                 </h2>
-
-//                 {/* Order Selection */}
-//                 <div className="mb-4">
-//                     <label className="block text-sm font-semibold mb-2 text-gray-700">
-//                         Select Order:
-//                     </label>
-//                     <select
-//                         className="border p-2 w-full rounded focus:ring-2 focus:ring-blue-400"
-//                         value={selectedOrderId}
-//                         onChange={(e) => {
-//                             const orderId = e.target.value;
-//                             setSelectedOrderId(orderId);
-//                             setStatus(orders.find((o) => o._id === orderId)?.status || "");
-//                         }}
-//                     >
-//                         {orders.map((order) => (
-//                             <option key={order._id} value={order._id}>
-//                                 Order {order._id} - {order.userId.name}
-//                             </option>
-//                         ))}
-//                     </select>
-//                 </div>
-
-//                 {/* Status Update */}
-//                 <div className="mb-6">
-//                     <label className="block text-sm font-semibold mb-2 text-gray-700">
-//                         Update Status:
-//                     </label>
-//                     <select
-//                         className="border p-2 w-full rounded focus:ring-2 focus:ring-blue-400"
-//                         value={status}
-//                         onChange={(e) => setStatus(e.target.value)}
-//                     >
-//                         <option value="Pending">Pending</option>
-//                         <option value="Shipped">Shipped</option>
-//                         <option value="Delivered">Delivered</option>
-//                         <option value="Cancelled">Cancelled</option>
-//                     </select>
-//                 </div>
-
-//                 {/* Update Button */}
-//                 <button
-//                     onClick={handleUpdate}
-//                     className="w-full bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-700 transition duration-200"
-//                 >
-//                     Update Status
-//                 </button>
-//             </div>
-
-//             {/* Right Side: Order Status Overview */}
-//             <div className="md:w-1/2">
-//                 <h3 className="text-lg font-bold text-gray-800 mb-3 text-center">
-//                     Order Status Overview
-//                 </h3>
-//                 <table className="w-full border-collapse border border-gray-300">
-//                     <thead>
-//                         <tr className="bg-gray-100">
-//                             <th className="border p-2">Order ID</th>
-//                             <th className="border p-2">Customer</th>
-//                             <th className="border p-2">Status</th>
-//                         </tr>
-//                     </thead>
-//                     <tbody>
-//                         {orders.map((order, index) => (
-//                             <tr key={order._id} className="text-center">
-//                                 <td className="border p-2">{index + 1}</td>
-//                                 <td className="border p-2">{order.userId.name}</td>
-//                                 <td
-//                                     className={`border p-2 font-semibold ${
-//                                         order.status === "Pending"
-//                                             ? "text-yellow-500"
-//                                             : order.status === "Shipped"
-//                                             ? "text-blue-500"
-//                                             : order.status === "Delivered"
-//                                             ? "text-green-500"
-//                                             : "text-red-500"
-//                                     }`}
-//                                 >
-//                                     {order.status}
-//                                 </td>
-//                             </tr>
-//                         ))}
-//                     </tbody>
-//                 </table>
-//             </div>
-//         </div>
-//     );
-// }
-
-
 "use client";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
-export default function UpdateOrderStatus() {
-    const [orders, setOrders] = useState([]);
-    const [selectedOrderId, setSelectedOrderId] = useState("");
-    const [status, setStatus] = useState("");
+export default function ManageOrders() {
+  const [orders, setOrders] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const ordersPerPage = 5;
 
-    useEffect(() => {
-        const fetchOrders = async () => {
-            try {
-                const res = await axios.get("http://localhost:5000/api/admin-manage/");
-
-                // Remove duplicate orders based on _id
-                const uniqueOrders = Array.from(new Map(res.data.data.map(order => [order._id, order])).values());
-                setOrders(uniqueOrders);
-
-                if (uniqueOrders.length > 0) {
-                    setSelectedOrderId(uniqueOrders[0]._id);
-                    setStatus(uniqueOrders[0].status);
-                }
-            } catch (error) {
-                console.error("Error fetching orders:", error);
-            }
-        };
-
-        fetchOrders();
-    }, []);
-
-    const handleUpdate = async () => {
-        try {
-            await axios.put(`http://localhost:5000/api/admin-manage/${selectedOrderId}`, { status });
-
-            setOrders((prevOrders) =>
-                prevOrders.map((order) =>
-                    order._id === selectedOrderId ? { ...order, status } : order
-                )
-            );
-
-            alert(`Order ${selectedOrderId} status updated to ${status}`);
-        } catch (error) {
-            console.error("Error updating order status:", error);
-            alert("Failed to update order status. Please try again.");
-        }
+  useEffect(() => {
+    const fetchOrders = async () => {
+      try {
+        const response = await axios.get("http://localhost:5000/api/admin-manage/");
+        const uniqueOrders = Array.from(new Map(response.data.data.map(order => [order._id, order])).values());
+        setOrders(uniqueOrders);
+      } catch (error) {
+        console.error("Error fetching orders:", error);
+      }
     };
+    fetchOrders();
+  }, []);
 
-    return (
-        <div className="p-6 max-w-4xl mx-auto bg-white shadow-lg rounded-lg flex flex-col md:flex-row gap-8">
-            <div className="md:w-1/2">
-                <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
-                    Update Order Status
-                </h2>
+  const handleCancelOrder = async (id) => {
+    try {
+      await axios.delete(`http://localhost:5000/api/admin-manage/${id}`);
+      setOrders(prevOrders => prevOrders.filter(order => order._id !== id));
+      toast.success("Order deleted successfully!");
+    } catch (error) {
+      console.error("Error deleting order:", error);
+      toast.error("Failed to delete order. Please try again.");
+    }
+  };
 
-                <div className="mb-4">
-                    <label className="block text-sm font-semibold mb-2 text-gray-700">
-                        Select Order:
-                    </label>
-                    <select
-                        className="border p-2 w-full rounded focus:ring-2 focus:ring-blue-400"
-                        value={selectedOrderId}
-                        onChange={(e) => {
-                            const orderId = e.target.value;
-                            setSelectedOrderId(orderId);
-                            setStatus(orders.find((o) => o._id === orderId)?.status || "");
-                        }}
-                    >
-                        {orders.map((order) => (
-                            <option key={order._id} value={order._id}>
-                                Order {order._id} - {order?.userId?.name}
-                            </option>
-                        ))}
-                    </select>
-                </div>
+  const getStatusBadge = (status) => {
+    const baseStyle = "px-3 py-1 rounded-full text-sm font-semibold";
+    switch (status) {
+      case "Shipped": return <span className={`${baseStyle} bg-blue-100 text-blue-700`}>Shipped</span>;
+      case "Pending": return <span className={`${baseStyle} bg-yellow-100 text-yellow-700`}>Pending</span>;
+      case "Delivered": return <span className={`${baseStyle} bg-green-100 text-green-700`}>Delivered</span>;
+      case "Cancelled": return <span className={`${baseStyle} bg-red-100 text-red-700`}>Cancelled</span>;
+      default: return <span className={`${baseStyle} bg-gray-100 text-gray-700`}>{status}</span>;
+    }
+  };
 
-                <div className="mb-6">
-                    <label className="block text-sm font-semibold mb-2 text-gray-700">
-                        Update Status:
-                    </label>
-                    <select
-                        className="border p-2 w-full rounded focus:ring-2 focus:ring-blue-400"
-                        value={status}
-                        onChange={(e) => setStatus(e.target.value)}
-                    >
-                        <option value="Pending">Pending</option>
-                        <option value="Shipped">Shipped</option>
-                        <option value="Delivered">Delivered</option>
-                        <option value="Confirmed">Confirmed</option>
-                        <option value="Cancelled">Cancelled</option>
-                    </select>
-                </div>
+  const convertTo12DigitNumber = (id) => {
+    if (!id) return "";
+    let numericId = parseInt(id.substring(0, 12), 16).toString();
+    return numericId.length > 12 ? numericId.substring(0, 12) : numericId.padStart(12, "0");
+  };
 
-                <button
-                    onClick={handleUpdate}
-                    className="w-full bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-700 transition duration-200"
-                >
-                    Update Status
-                </button>
-            </div>
+  const filteredOrders = orders.filter(order =>
+    (order?.userId?.name?.toLowerCase().includes(searchTerm.toLowerCase()) || searchTerm === "") &&
+    (order?.Status?.toLowerCase().includes(statusFilter.toLowerCase()) || statusFilter === "")
+  );
 
-            <div className="md:w-1/2">
-                <h3 className="text-lg font-bold text-gray-800 mb-3 text-center">
-                    Order Status Overview
-                </h3>
-                <table className="w-full border-collapse border border-gray-300">
-                    <thead>
-                        <tr className="bg-gray-700 text-white">
-                            <th className="border p-4">Order ID</th>
-                            <th className="border p-4">Customer</th>
-                            <th className="border p-4">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {orders.map((order) => (
-                            <tr key={order._id} className="text-center">
-                                <td className="border p-2">{order._id}</td>
-                                <td className="border p-2">{order?.userId?.name}</td>
-                                <td
-                                    className={`border p-2 font-semibold ${order?.status === "Pending"
-                                            ? "text-yellow-500"
-                                            : order?.status === "Shipped"
-                                                ? "text-blue-500"
-                                                : order?.status === "Delivered"
-                                                    ? "text-green-500"
-                                                    : order?.status === "Confirmed"
-                                                        ? "text-purple-500"
-                                                        : "text-red-500"
-                                        }`}
-                                >
-                                    {order?.status}
-                                </td>
+  const totalPages = Math.ceil(filteredOrders.length / ordersPerPage);
+  const paginatedOrders = filteredOrders.slice((currentPage - 1) * ordersPerPage, currentPage * ordersPerPage);
 
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+  return (
+    <div className="p-6 max-w-6xl mx-auto bg-white shadow-lg rounded-lg">
+      <ToastContainer position="top-right" autoClose={3000} />
+      <h2 className="text-2xl font-bold mb-6 text-center">Manage Orders</h2>
+
+      {/* Search and Filters */}
+      <div className="mb-4 flex flex-col md:flex-row gap-4">
+        <input
+          type="text"
+          placeholder="Search by customer name"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="border p-2 rounded w-full md:w-full"
+        />
+      </div>
+
+      {/* Orders Table */}
+      <div className="overflow-x-auto">
+      <table className="w-full min-w-[1000px] border-collapse border border-gray-300">
+      <thead >
+            <tr className="bg-gray-700 text-white text-sm md:text-base">
+              <th className="border p-3 text-left">Order ID</th>
+              <th className="border p-3 text-left">Customer Name</th>
+              <th className="border p-3 text-center">Status</th>
+              <th className="border p-3 text-center">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {paginatedOrders.map(order => (
+              <tr key={order._id} className="text-center bg-gray-50 hover:bg-gray-100 transition">
+                <td className="border p-3 text-xs">{convertTo12DigitNumber(order._id)}</td>
+                <td className="border p-3 text-xs">{order?.userId?.name}</td>
+                <td className="border p-3">{getStatusBadge(order?.Status)}</td>
+                <td className="border p-3 flex justify-center gap-2">
+                  <button onClick={() => handleCancelOrder(order._id)} className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-700 text-xs">Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Pagination Controls */}
+      {totalPages > 1 && (
+        <div className="flex justify-center items-center gap-2 mt-4">
+          <button
+            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+            disabled={currentPage === 1}
+            className="px-3 py-1 bg-gray-300 text-gray-700 rounded disabled:opacity-50"
+          >
+            Prev
+          </button>
+          <span className="font-semibold">Page {currentPage} of {totalPages}</span>
+          <button
+            onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+            disabled={currentPage === totalPages}
+            className="px-3 py-1 bg-gray-300 text-gray-700 rounded disabled:opacity-50"
+          >
+            Next
+          </button>
         </div>
-    );
+      )}
+    </div>
+  );
 }
