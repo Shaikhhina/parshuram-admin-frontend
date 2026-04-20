@@ -6,6 +6,10 @@ import axios from "axios";
 export default function Page() {
   const [customers, setCustomers] = useState([]);
 
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const itemsPerPage = 5;
+
   useEffect(() => {
     const fetchUsers = async () => {
       try {
@@ -54,7 +58,7 @@ export default function Page() {
 
       <table className="border-collapse w-full border border-gray-300">
         <thead>
-          <tr className="bg-gray-200">
+        <tr className="bg-gray-700 text-white text-sm sm:text-base">
             <th className="border p-2">ID</th>
             <th className="border p-2">Name</th>
             <th className="border p-2">Email</th>

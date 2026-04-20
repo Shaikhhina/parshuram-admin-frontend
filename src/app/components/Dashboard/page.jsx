@@ -141,14 +141,14 @@ export default function DeliveryDashboard() {
   }
 
   // Handle logout - updated to ensure proper cleanup
-  const handleLogout = () => {
-    // Clear all auth data
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+  // const handleLogout = () => {
+  //   // Clear all auth data
+  //   localStorage.removeItem("token");
+  //   localStorage.removeItem("user");
     
-    // Force a page reload to clear any React state
-    window.location.href = "/Login";
-  };
+  //   // Force a page reload to clear any React state
+  //   window.location.href = "/Login";
+  // };
 
 return (
     <div className="max-w-7xl mx-auto p-4 md:p-6">
@@ -168,15 +168,7 @@ return (
           Refresh
         </button> */}
         {/* Logout Button */}
-                <div className="bg-red-500 text-white px-4 py-2 rounded-lg transition-all flex items-center">
-                  <button
-                    onClick={handleLogout}
-                    // className="flex items-center space-x-2 p-3 w-full rounded-lg transition-all duration-300 hover:bg-gray-800 hover:scale-105 text-red-400"
-                  >
-                    {/* <FaSignOutAlt /> */}
-                    <span>Logout</span>
-                  </button>
-                </div>
+                
       </div>
 
       {/* Stats Overview */}

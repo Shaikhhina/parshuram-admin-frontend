@@ -40,7 +40,7 @@ function ViewDeliveryBoy() {
     if (!window.confirm("Are you sure you want to delete this delivery boy?")) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/deliveryBoy/delivery-boys/${id}`);
+      await axios.delete(`http://localhost:5000/api/delivery/delivery-boys/${id}`);
 
       // ✅ Success Toast
       toast.success("✅ Delivery boy deleted successfully!");

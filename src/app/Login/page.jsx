@@ -21,17 +21,20 @@ const Login = () => {
         email,
         password
       });
-
+     console.log("Parshuram shop")
+       console.log("res",res.status===200)
       if (res.status === 200) {
         // Check if user is admin
         const userData = res.data.user;
         
+        console.log("userData",userData)
         if (userData && userData.role && (userData.role.toLowerCase() === "admin")) {
           // Store token and user data
           localStorage.setItem('token', res.data.token);
           localStorage.setItem('user', JSON.stringify(userData));
           
           toast.success("Admin Login Successful!");
+          console.log("--token", res.data.token)
           setTimeout(() => router.push('/'), 1000);
         } else {
           toast.error("Unauthorized: Admin access required");

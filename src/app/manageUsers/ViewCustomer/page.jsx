@@ -42,19 +42,19 @@ export default function ViewCustomer() {
             {customers
               .filter(
                 (user, index, self) =>
-                  index === self.findIndex((u) => u.userId.email === user.userId.email)
+                  index === self.findIndex((u) => u?.userId?.email === user?.userId?.email)
               )
               .map((user, index) => (
                 <tr key={index} className="text-center hover:bg-gray-50 transition">
                   <td className="border p-2 text-xs sm:text-sm">{index + 1}</td>
-                  <td className="border p-2 text-xs sm:text-sm">{user.userId.name}</td>
-                  <td className="border p-2 text-xs sm:text-sm">{user.userId.email}</td>
+                  <td className="border p-2 text-xs sm:text-sm">{user?.userId?.name}</td>
+                  <td className="border p-2 text-xs sm:text-sm">{user?.userId?.email}</td>
                   <td
                     className={`border p-2 text-xs sm:text-sm font-bold ${
                       user.items[0].status === "Blocked" ? "text-red-500" : "text-green-500"
                     }`}
                   >
-                    {user.items[0].status}
+                    {user?.items[0]?.status}
                   </td>
                 </tr>
               ))}
